@@ -1,0 +1,154 @@
+### String Analyzer Service API Tests
+
+@baseUrl = http://localhost:3000
+@contentType = application/json
+
+### 1. POST /strings - Create string analysis (Valid string)
+POST {{baseUrl}}/strings
+Content-Type: {{contentType}}
+
+{
+  "value": "racecar"
+}
+
+### 2. POST /strings - Create another string analysis
+POST {{baseUrl}}/strings
+Content-Type: {{contentType}}
+
+{
+  "value": "hello world"
+}
+
+### 3. POST /strings - Create a palindrome with 2 words containing 'a'
+POST {{baseUrl}}/strings
+Content-Type: {{contentType}}
+
+{
+  "value": "a man a"
+}
+
+### 3.1. POST /strings - Create another 2-word palindrome with 'a'
+POST {{baseUrl}}/strings
+Content-Type: {{contentType}}
+
+{
+  "value": "was it a car or a cat i saw"
+}
+
+### 3.2. POST /strings - Create simple 2-word palindrome with 'a'
+POST {{baseUrl}}/strings
+Content-Type: {{contentType}}
+
+{
+  "value": "taco cat"
+}
+
+### 4. POST /strings - Create another palindrome
+POST {{baseUrl}}/strings
+Content-Type: {{contentType}}
+
+{
+  "value": "madam"
+}
+
+### 5. POST /strings - Test duplicate string (should return 409)
+POST {{baseUrl}}/strings
+Content-Type: {{contentType}}
+
+{
+  "value": "racecar"
+}
+
+### 6. POST /strings - Test invalid data type (should return 422)
+POST {{baseUrl}}/strings
+Content-Type: {{contentType}}
+
+{
+  "value": 123
+}
+
+### 7. POST /strings - Test invalid request format (should return 400)
+POST {{baseUrl}}/strings
+Content-Type: {{contentType}}
+
+{
+  "invalid_field": "test"
+}
+
+### 8. GET /strings/{string_value} - Get specific string analysis
+GET {{baseUrl}}/strings/racecar
+
+### 9. GET /strings/{string_value} - Get another string analysis
+GET {{baseUrl}}/strings/hello world
+
+### 10. GET /strings/{string_value} - Test string not found (should return 404)
+GET {{baseUrl}}/strings/nonexistent
+
+### 11. GET /strings - Get palindromes with specific criteria
+GET {{baseUrl}}/strings
+
+### 12. GET /strings/filter-by-natural-language - Single word palindromes
+GET {{baseUrl}}/strings/filter-by-natural-language?query=single word palindromic strings
+
+### 13. GET /strings/filter-by-natural-language - All palindromes
+GET {{baseUrl}}/strings/filter-by-natural-language?query=all palindromic strings
+
+### 14. GET /strings/filter-by-natural-language - Two word strings
+GET {{baseUrl}}/strings/filter-by-natural-language?query=two word strings
+
+### 15. GET /strings/filter-by-natural-language - Short strings
+GET {{baseUrl}}/strings/filter-by-natural-language?query=short strings
+
+### 16. GET /strings/filter-by-natural-language - Strings containing 'a'
+GET {{baseUrl}}/strings/filter-by-natural-language?query=strings containing a
+
+### 17. GET /strings/filter-by-natural-language - Missing query (should return 400)
+GET {{baseUrl}}/strings/filter-by-natural-language
+
+### 18. GET /strings/filter-by-natural-language - Empty query (should return 422)
+GET {{baseUrl}}/strings/filter-by-natural-language?query=
+
+### 19. DELETE /strings/{string_value} - Delete string analysis
+DELETE {{baseUrl}}/strings/hello world
+
+### 20. DELETE /strings/{string_value} - Try to delete again (should return 404)
+DELETE {{baseUrl}}/strings/hello world
+
+### 21. DELETE /strings/{string_value} - Delete another string
+DELETE {{baseUrl}}/strings/racecar
+
+### 22. GET /strings/{string_value} - Verify deletion (should return 404)
+GET {{baseUrl}}/strings/racecar
+
+### 23. Test complex natural language query
+GET {{baseUrl}}/strings/filter-by-natural-language?query=long palindromic strings containing the letter a
+
+### 24. POST /strings - Add more test data for comprehensive testing
+POST {{baseUrl}}/strings
+Content-Type: {{contentType}}
+
+{
+  "value": "abccba"
+}
+
+### 25. POST /strings - Add short palindrome
+POST {{baseUrl}}/strings
+Content-Type: {{contentType}}
+
+{
+  "value": "aba"
+}
+
+### 26. POST /strings - Add long string
+POST {{baseUrl}}/strings
+Content-Type: {{contentType}}
+
+{
+  "value": "this is a very long string with many words to test length filtering"
+}
+
+### 27. GET /strings/filter-by-natural-language - Test medium length filter
+GET {{baseUrl}}/strings/filter-by-natural-language?query=medium length strings
+
+### 28. Final check - Get all palindromes with original criteria
+GET {{baseUrl}}/strings
